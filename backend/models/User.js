@@ -51,16 +51,34 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+<<<<<<< HEAD
+<<<<<<< Updated upstream
+userSchema.pre('save', async function () {
+    if (!this.isModified('password')){
+        return;
+    }
+=======
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
+>>>>>>> 260ce88a45ef7c16fb0948593bffec4cb19d3bd5
 
   try {
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
+<<<<<<< HEAD
+=======
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+>>>>>>> Stashed changes
+=======
     next();
   } catch (error) {
     next(error);
   }
+>>>>>>> 260ce88a45ef7c16fb0948593bffec4cb19d3bd5
 });
 
 userSchema.methods.matchPassword = async function (enteredPassword) {

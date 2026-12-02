@@ -8,8 +8,17 @@ export const protectRoute = async (req, res, next) => {
     if (!token) {
       return res.status(401).json({ message: "Unauthorized - No token provided" });
     }
+<<<<<<< HEAD
+<<<<<<< Updated upstream
+}
+=======
+
+    const jwtSecret = process.env.JWT_SECRET_KEY || process.env.JWT_SECRET;
+    const decoded = jwt.verify(token, jwtSecret);
+=======
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+>>>>>>> 260ce88a45ef7c16fb0948593bffec4cb19d3bd5
 
     if (!decoded) {
       return res.status(401).json({ message: "Unauthorized - Invalid token" });
@@ -25,7 +34,18 @@ export const protectRoute = async (req, res, next) => {
 
     next();
   } catch (error) {
+<<<<<<< HEAD
+    if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
+      return res.status(401).json({ message: "Unauthorized - Invalid token" });
+    }
     console.log("Error in protectRoute middleware", error);
     res.status(500).json({ message: "Internal Server Error" });
   }
 };
+>>>>>>> Stashed changes
+=======
+    console.log("Error in protectRoute middleware", error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+>>>>>>> 260ce88a45ef7c16fb0948593bffec4cb19d3bd5
