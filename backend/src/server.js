@@ -6,11 +6,23 @@ import userRoutes from '../routes/user.route.js';
 import chatRoutes from '../routes/chat.route.js';
 import {connectDB} from '../lib/db.js';
 import cookieParser from 'cookie-parser';
-dotenv.config();
+import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({
+    path: path.resolve(__dirname, '../.env')
+});
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173", // exact frontend origin, no trailing slash
+    credentials: true,
+  })
+);
 app.use(cookieParser());
 app.use(express.json());
 

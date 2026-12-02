@@ -12,6 +12,11 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+<<<<<<< Updated upstream
+=======
+    "@stream-io/node-sdk": "^0.9.8",
+    "bcryptjs": "^3.0.3",
+>>>>>>> Stashed changes
     "body-parser": "^2.4.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
